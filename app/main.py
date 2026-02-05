@@ -18,12 +18,21 @@ def main():
             print(command[5:])
 
         elif command.startswith("type"):
-            if command[5:] in builtins:
-                print(f"{command[5:]} is a shell builtin")
-            elif os.path.exists(command[5:]) and os.access(command[5:], os.X_OK):
-                print(f"{command[5:]} is {os.path.abspath(command[5:])}")
+            command_name = command[5:]
+            if command_name in builtins:
+                print(f"{command_name} is a shell builtin")
             else:
-                print(f"{command[5:]}: not found")
+                path_env = os.environ.get("PATH", "")
+                path_dirs = path_env.split(os.pathsep)
+                found = False
+                for directory in path_dirs:
+                    full_path = os.path.join(directory, command_name)
+                    if os.path.exists(full_path) and os.access(full_path, os.X_OK):
+                        print(f"{command_name} is {full_path}")
+                        found = True
+                        break
+                if not found:
+                    print(f"{command_name}: not found")
 
         # Prints the "<command>: command not found" message for unrecognized commands
         elif command not in builtins:
