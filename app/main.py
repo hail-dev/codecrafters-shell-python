@@ -1,3 +1,4 @@
+import os
 import sys
 
 builtins = ["echo", "exit", "type"]
@@ -19,6 +20,8 @@ def main():
         elif command.startswith("type"):
             if command[5:] in builtins:
                 print(f"{command[5:]} is a shell builtin")
+            elif os.path.exists(command[5:]) and os.access(command[5:], os.X_OK):
+                print(f"{command[5:]} is {os.path.abspath(command[5:])}")
             else:
                 print(f"{command[5:]}: not found")
 
