@@ -45,7 +45,7 @@ def main():
             full_path = find_executable(command)
             if full_path:
                 try:
-                    subprocess.run([full_path] + args[1:])
+                    subprocess.run(args, executable=full_path)
                 except Exception as e:
                     print(f"Error executing {command}: {e}")
             else:
