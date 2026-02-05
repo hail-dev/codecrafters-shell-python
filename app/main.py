@@ -1,5 +1,7 @@
 import sys
 
+builtins = ["echo", "exit", "type"]
+
 def main():
     while(True):
         sys.stdout.write("$ ")
@@ -14,8 +16,14 @@ def main():
         elif command.startswith("echo"):
             print(command[5:])
 
+        elif command.startswith("type"):
+            if command[5:] in builtins:
+                print(f"{command[5:]} is a shell builtin")
+            else:
+                print(f"{command[5:]}: not found")
+
         # Prints the "<command>: command not found" message for unrecognized commands
-        else:
+        elif command not in builtins:
             print(f"{command}: command not found")
 
 if __name__ == "__main__":
